@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= car.maker %> <%= car.model %></title>
+</head>
+<body>
+  <h1><%= car.maker %> <%= car.model %></h1>
+
+  <p>Year: <%= car.year %></p>
+
+  <% if (car.isGood) { %>
+    <p>This car is good</p>
+  <% } else { %>
+    <p>This car is not good</p>
+  <% } %>
+<form action="/cars/<%= car._id %>?_method=DELETE" method="POST">
+  <button type="submit">delete this car</button>
+</form>
+  <a href="/cars">back to all cars</a>
+</body>
+</html>
