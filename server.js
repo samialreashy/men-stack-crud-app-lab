@@ -22,7 +22,7 @@ app.get("/cars",async(req,res)=>{
     res.render("cars/index.ejs",{cars:allcars})
 })
 app.get("/cars/new",(req,res)=>{
-    res.render("cars/new")
+    res.render("cars/new.ejs")
 })
 app.post("/cars",async(req,res)=>{
     if(req.body.isGood==="on"){
@@ -48,8 +48,19 @@ app.delete("/cars/:id",async(req,res)=>{
     await Car.findByIdAndDelete(req.params.id)
     res.redirect("/cars")
 })
-
-
+app.get("/cars/:id/edit", async (req, res) => {
+  const foundCar = await Car.findById(req.params.id)
+  res.render("cars/edit.ejs", { car: foundCar })
+})
+app.put("/cars/:id", async (req, res) => {
+  if (req.body.isGood === "on") {
+    req.body.isGood = true
+  } else {
+    req.body.isGood = false
+  }
+  await Car.findByIdAndUpdate(req.params.id, req.body)
+  res.redirect(`/cars/${req.params.id}`)
+})
 app.listen(3000,()=>{
     console.log("working on the port 3000 ")
 })
